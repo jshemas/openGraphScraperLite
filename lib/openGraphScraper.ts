@@ -15,11 +15,11 @@ import type { OpenGraphScraperOptions } from './types';
 export default function setOptionsAndReturnOpenGraphResults(ogsOptions: OpenGraphScraperOptions) {
   const { options } = optionSetup(ogsOptions);
 
+  if (!options.html) throw new Error('Must pass in `html` option.');
+
   if (!isCustomMetaTagsValid(options.customMetaTags ?? [])) throw new Error('Invalid Custom Meta Tags');
 
-  if (options.html) {
-    const ogObject = extractMetaTags(options.html, options);
-    ogObject.success = true;
-    return { ogObject, response: { body: options.html }, html: options.html };
-  }
+  const ogObject = extractMetaTags(options.html, options);
+  ogObject.success = true;
+  return { ogObject, response: { body: options.html }, html: options.html };
 }

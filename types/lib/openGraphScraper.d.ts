@@ -12,4 +12,4 @@ export default function setOptionsAndReturnOpenGraphResults(ogsOptions: OpenGrap
         body: string;
     };
     html: string;
-} | undefined;
+};

@@ -35,8 +35,8 @@ function run(options?: OpenGraphScraperOptions): Promise<ErrorResult | SuccessRe
     const results = setOptionsAndReturnOpenGraphResults(safeOptions);
     const returnSuccess: SuccessResult = {
       error: false,
-      result: results?.ogObject ?? {},
-      html: results?.html ?? '',
+      result: results.ogObject,
+      html: results.html,
     };
     return Promise.resolve(returnSuccess);
   } catch (error) {
