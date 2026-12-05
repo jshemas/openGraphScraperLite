@@ -1,7 +1,5 @@
-import validator from 'validator';
+import isUrl from './isUrl';
 import type {
-  CustomMetaTags,
-  OgObjectInteral,
   OpenGraphScraperOptions,
   ValidatorSettings,
 } from './types';
@@ -30,7 +28,7 @@ export const defaultUrlValidatorSettings = {
  *
  */
 export function isUrlValid(url: string, urlValidatorSettings: ValidatorSettings): boolean {
-  return typeof url === 'string' && url.length > 0 && validator.isURL(url, urlValidatorSettings);
+  return typeof url === 'string' && url.length > 0 && isUrl(url, urlValidatorSettings);
 }
 
 /**
@@ -42,8 +40,8 @@ export function isUrlValid(url: string, urlValidatorSettings: ValidatorSettings)
  */
 export function findImageTypeFromUrl(url: string): string {
   let type: string = url.split('.').pop() ?? '';
-  [type] = type.split('?');
-  return type;
+  [type] = type.split(/[?#]/);
+  return type.toLowerCase();
 }
 
 /**
@@ -59,16 +57,16 @@ export function isImageTypeValid(type: string): boolean {
 }
 
 /**
- * Find and delete nested undefs
+ * Find and delete nested undefineds
  *
  * @param {object} object - object to be cleaned
- * @return {object} object without nested undefs
+ * @return {object} object without nested undefineds
  *
  */
-export function removeNestedUndefinedValues(object: Record<string, any>): OgObjectInteral {
+export function removeNestedUndefinedValues<T extends object>(object: T): T {
   Object.entries(object).forEach(([key, value]) => {
-    if (value && typeof value === 'object') removeNestedUndefinedValues(value);
-    else if (value === undefined) delete object[key];
+    if (value !== null && typeof value === 'object') removeNestedUndefinedValues(value);
+    else if (value === undefined) Reflect.deleteProperty(object, key);
   });
   return object;
 }
@@ -96,12 +94,12 @@ export function optionSetup(ogsOptions: OpenGraphScraperOptions): { options: Ope
  * @return {boolean} boolean value if type is value
  *
  */
-export function isCustomMetaTagsValid(customMetaTags: CustomMetaTags[]): boolean {
+export function isCustomMetaTagsValid(customMetaTags: unknown): boolean {
   if (!Array.isArray(customMetaTags)) return false;
 
   let result = true;
-  customMetaTags.forEach((customMetaTag) => {
-    if (typeof customMetaTag === 'object') {
+  customMetaTags.forEach((customMetaTag: unknown) => {
+    if (typeof customMetaTag === 'object' && customMetaTag !== null) {
       if (!('fieldName' in customMetaTag) || typeof customMetaTag.fieldName !== 'string') result = false;
       if (!('multiple' in customMetaTag) || typeof customMetaTag.multiple !== 'boolean') result = false;
       if (!('property' in customMetaTag) || typeof customMetaTag.property !== 'string') result = false;
@@ -111,4 +109,40 @@ export function isCustomMetaTagsValid(customMetaTags: CustomMetaTags[]): boolean
   });
 
   return result;
+}
+
+/**
+ * Unescape script text.
+ *
+ * Certain websites escape script text within script tags, which can
+ * interfere with `JSON.parse()`. Therefore, we need to unescape it.
+ *
+ * Known good escape sequences:
+ *
+ * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape#uhhhh
+ *
+ * ```js
+ * JSON.parse('"\\u2611"'); // '☑'
+ * ```
+ *
+ * Known bad escape sequences:
+ *
+ * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape#xhh
+ *
+ * ```js
+ * JSON.parse('"\\x26"'); // '&'
+ * ```
+ *
+ * @param {string} scriptText - the text of the script tag
+ * @returns {string} unescaped script text
+ */
+export function unescapeScriptText(scriptText: string) {
+  // https://stackoverflow.com/a/34056693
+  return scriptText.replace(/\\x([0-9a-f]{2})/ig, (_match: string, pair: string) => {
+    const charCode = parseInt(pair, 16);
+    if (charCode === 34) {
+      return '\\"';
+    }
+    return String.fromCharCode(charCode);
+  });
 }

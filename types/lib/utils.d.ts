@@ -1,4 +1,4 @@
-import type { CustomMetaTags, OgObjectInteral, OpenGraphScraperOptions, ValidatorSettings } from './types';
+import type { OpenGraphScraperOptions, ValidatorSettings } from './types';
 export declare const defaultUrlValidatorSettings: {
     allow_fragments: boolean;
     allow_protocol_relative_urls: boolean;
@@ -39,13 +39,13 @@ export declare function findImageTypeFromUrl(url: string): string;
  */
 export declare function isImageTypeValid(type: string): boolean;
 /**
- * Find and delete nested undefs
+ * Find and delete nested undefineds
  *
  * @param {object} object - object to be cleaned
- * @return {object} object without nested undefs
+ * @return {object} object without nested undefineds
  *
  */
-export declare function removeNestedUndefinedValues(object: Record<string, any>): OgObjectInteral;
+export declare function removeNestedUndefinedValues<T extends object>(object: T): T;
 /**
  * Split the options object into ogs and got option objects
  *
@@ -63,4 +63,30 @@ export declare function optionSetup(ogsOptions: OpenGraphScraperOptions): {
  * @return {boolean} boolean value if type is value
  *
  */
-export declare function isCustomMetaTagsValid(customMetaTags: CustomMetaTags[]): boolean;
+export declare function isCustomMetaTagsValid(customMetaTags: unknown): boolean;
+/**
+ * Unescape script text.
+ *
+ * Certain websites escape script text within script tags, which can
+ * interfere with `JSON.parse()`. Therefore, we need to unescape it.
+ *
+ * Known good escape sequences:
+ *
+ * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape#uhhhh
+ *
+ * ```js
+ * JSON.parse('"\\u2611"'); // '☑'
+ * ```
+ *
+ * Known bad escape sequences:
+ *
+ * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape#xhh
+ *
+ * ```js
+ * JSON.parse('"\\x26"'); // '&'
+ * ```
+ *
+ * @param {string} scriptText - the text of the script tag
+ * @returns {string} unescaped script text
+ */
+export declare function unescapeScriptText(scriptText: string): string;
