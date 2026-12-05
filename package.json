@@ -1,16 +1,18 @@
 {
   "name": "open-graph-scraper-lite",
-  "description": "Javascript scraper module for Open Graph and Twitter Card info",
+  "description": "A Node.js library for extracting Open Graph, Twitter Card, JSON-LD, and other metadata from web pages",
   "version": "2.1.1",
   "license": "MIT",
   "main": "./dist/cjs/index.js",
   "types": "./types/index.d.ts",
+  "funding": "https://github.com/sponsors/jshemas",
   "exports": {
     ".": {
       "types": "./types/index.d.ts",
       "import": "./dist/esm/index.js",
       "require": "./dist/cjs/index.js"
-    }
+    },
+    "./types": "./types/lib/types.d.ts"
   },
   "scripts": {
     "build:cjs": "tsc --project tsconfig.build.json --module commonjs --outDir dist/cjs/",
@@ -20,13 +22,13 @@
     "ci": "npm run eslint && npm run build && npm run build:declaration && npm run test",
     "eslint:fix": "eslint . --ext .js,.ts --fix",
     "eslint": "eslint . --ext .js,.ts",
-    "mocha:unit": "nyc --reporter=html --reporter=text --exclude=tests/ ts-mocha --recursive \"./tests/unit/**/*.spec.ts\"",
+    "mocha:unit": "nyc --reporter=html --reporter=text --exclude=tests/ mocha --require ts-node/register/transpile-only --recursive \"./tests/unit/**/*.spec.ts\"",
     "prepare": "npm run snyk-protect && npm run build",
     "snyk-protect": "snyk-protect",
     "test": "npm run mocha:unit"
   },
   "engines": {
-    "node": ">=16.0.0"
+    "node": ">=22.19.0"
   },
   "author": {
     "name": "Josh Shemas",
@@ -34,9 +36,8 @@
     "url": "https://github.com/jshemas"
   },
   "dependencies": {
-    "chardet": "^2.0.0",
-    "cheerio": "^1.0.0-rc.12",
-    "validator": "^13.12.0"
+    "chardet": "^2.2.0",
+    "cheerio": "^1.2.0"
   },
   "files": [
     "/dist",
@@ -45,36 +46,39 @@
     "CHANGELOG.md"
   ],
   "devDependencies": {
-    "@snyk/protect": "^1.1292.1",
-    "@types/mocha": "^10.0.7",
-    "@types/node": "^18.19.39",
-    "@types/validator": "^13.12.0",
-    "@typescript-eslint/eslint-plugin": "^7.16.0",
-    "@typescript-eslint/parser": "^7.16.0",
-    "chai": "^4.4.1",
-    "eslint": "^8.57.0",
-    "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-config-airbnb-typescript": "^18.0.0",
-    "eslint-plugin-import": "^2.29.1",
-    "eslint-plugin-mocha": "^10.4.3",
-    "eslint-plugin-promise": "^6.4.0",
-    "mocha": "^10.6.0",
-    "nyc": "^17.0.0",
-    "sinon": "^18.0.0",
-    "ts-mocha": "^10.0.0",
-    "typescript": "^5.5.3"
+    "@eslint/eslintrc": "^3.3.7",
+    "@snyk/protect": "^1.1309.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.20.7",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "chai": "^6.3.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-mocha": "^11.3.0",
+    "eslint-plugin-promise": "^7.2.1",
+    "mocha": "^12.0.3",
+    "nyc": "^18.0.0",
+    "sinon": "^22.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "6.0.3"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/jshemas/openGraphScraperLite.git",
-    "web": "https://github.com/jshemas/openGraphScraperLite"
+    "url": "git+ssh://git@github.com/jshemas/openGraphScraperLite.git",
+    "web": "http://github.com/jshemas/openGraphScraperLite"
   },
   "keywords": [
-    "app links",
-    "dublin core",
+    "app-links",
+    "dublin-core",
+    "html",
+    "html metadata",
     "json ld",
+    "link preview",
     "meta tags",
     "metadata",
+    "node",
+    "nodejs",
     "og",
     "ogp",
     "ogs",
@@ -82,9 +86,15 @@
     "open graph",
     "opengraph",
     "openGraphScraper",
+    "rich previews",
     "scraper",
+    "social media",
+    "social metadata",
+    "structured data",
     "twitter card",
-    "twitter"
+    "twitter",
+    "web scraping",
+    "website preview"
   ],
   "snyk": true
 }

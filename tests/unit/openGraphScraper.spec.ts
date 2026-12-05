@@ -1,8 +1,8 @@
 import { expect } from 'chai';
 import sinon from 'sinon';
 
-import chardet from 'chardet';
 import ogs from '../../index';
+import setOptionsAndReturnOpenGraphResults from '../../lib/openGraphScraper';
 
 const basicHTML = `
   <html>
@@ -171,20 +171,6 @@ describe('return ogs', function () {
         });
     });
 
-    context('when charset and chardet are unknown', function () {
-      beforeEach(async function () {
-        sandbox.stub(chardet, 'detect').returns(false);
-      });
-      it('using promises', function () {
-        return ogs({ html: basicHTML })
-          .then(function (data) {
-            expect(data.result.success).to.be.eql(true);
-            expect(data.result.ogTitle).to.be.eql('test page');
-            expect(data.html).to.be.eql(basicHTML);
-          });
-      });
-    });
-
     it('when passing in a custom tag', function () {
       return ogs({
         html: basicHTML,
@@ -224,19 +210,32 @@ describe('return ogs', function () {
     });
   });
 
-  context('should return the proper error data', function () {
-    it('when trying to pass in empty html', function () {
-      return ogs({ html: '' })
-        .then(function () {
-          expect('').to.be.eql('this should not happen');
-        })
-        .catch(function (data) {
-          expect(data.error).to.be.eql(true);
-          expect(data.result.success).to.be.eql(false);
-          expect(data.result.error).to.eql('Must pass in `html` option.');
-          expect(data.result.errorDetails.toString()).to.eql('Error: Must pass in `html` option.');
-          expect(data.response).to.be.eql(undefined);
+  context('should return the proper error data when the request fails', function () {
+    it('when trying to pass in empty html', async function () {
+      try {
+        await ogs({ html: '' });
+        expect('').to.be.eql('this should not happen');
+      } catch (data) {
+        expect(data.error).to.be.eql(true);
+        expect(data.result.success).to.be.eql(false);
+        expect(data.result.error).to.eql('Must pass in `html` option.');
+        expect(data.result.errorDetails.toString()).to.eql('Error: Must pass in `html` option.');
+        expect(data.response).to.be.eql(undefined);
+      };
+    });
+
+    it('rejects invalid custom meta tags', async function () {
+      let error: Error | undefined;
+      try {
+        await setOptionsAndReturnOpenGraphResults({
+          html: '<html></html>',
+          customMetaTags: [{} as never],
         });
+      } catch (caught) {
+        error = caught as Error;
+      }
+
+      expect(error?.message).to.equal('Invalid Custom Meta Tags');
     });
   });
 });

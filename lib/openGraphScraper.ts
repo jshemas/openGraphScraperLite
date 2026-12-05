@@ -12,7 +12,7 @@ import type { OpenGraphScraperOptions } from './types';
  * @return {object} object with ogs results
  *
  */
-export default async function setOptionsAndReturnOpenGraphResults(ogsOptions: OpenGraphScraperOptions) {
+export default function setOptionsAndReturnOpenGraphResults(ogsOptions: OpenGraphScraperOptions) {
   const { options } = optionSetup(ogsOptions);
 
   if (!options.html) throw new Error('Must pass in `html` option.');

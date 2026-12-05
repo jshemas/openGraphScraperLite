@@ -6,10 +6,10 @@ import type { OpenGraphScraperOptions } from './types';
  * @return {object} object with ogs results
  *
  */
-export default function setOptionsAndReturnOpenGraphResults(ogsOptions: OpenGraphScraperOptions): Promise<{
-    ogObject: import("./types").OgObjectInteral;
+export default function setOptionsAndReturnOpenGraphResults(ogsOptions: OpenGraphScraperOptions): {
+    ogObject: import("./types").OgObjectInternal;
     response: {
         body: string;
     };
     html: string;
-}>;
+};
