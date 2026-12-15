@@ -64,6 +64,14 @@ export declare function optionSetup(ogsOptions: OpenGraphScraperOptions): {
  *
  */
 export declare function isCustomMetaTagsValid(customMetaTags: unknown): boolean;
+export declare const MAX_HTML_LENGTH: number;
+/**
+ * Reject HTML that is too large or has characteristics of binary data.
+ *
+ * @param html - HTML input to validate
+ * @returns validation error, or undefined when the input looks safe
+ */
+export declare function validateHtmlInput(html: string): string | undefined;
 /**
  * Unescape script text.
  *

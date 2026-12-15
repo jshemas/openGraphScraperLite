@@ -2,6 +2,7 @@ import extractMetaTags from './extract';
 import {
   isCustomMetaTagsValid,
   optionSetup,
+  validateHtmlInput,
 } from './utils';
 import type { OpenGraphScraperOptions } from './types';
 
@@ -16,6 +17,9 @@ export default function setOptionsAndReturnOpenGraphResults(ogsOptions: OpenGrap
   const { options } = optionSetup(ogsOptions);
 
   if (!options.html) throw new Error('Must pass in `html` option.');
+
+  const htmlValidationError = validateHtmlInput(options.html);
+  if (htmlValidationError) throw new Error(htmlValidationError);
 
   if (!isCustomMetaTagsValid(options.customMetaTags ?? [])) throw new Error('Invalid Custom Meta Tags');
 

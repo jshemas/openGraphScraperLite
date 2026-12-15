@@ -111,6 +111,45 @@ export function isCustomMetaTagsValid(customMetaTags: unknown): boolean {
   return result;
 }
 
+export const MAX_HTML_LENGTH = 10 * 1024 * 1024;
+
+/**
+ * Reject HTML that is too large or has characteristics of binary data.
+ *
+ * @param html - HTML input to validate
+ * @returns validation error, or undefined when the input looks safe
+ */
+export function validateHtmlInput(html: string): string | undefined {
+  if (html.length > MAX_HTML_LENGTH) {
+    return `HTML input exceeds the ${String(MAX_HTML_LENGTH)}-character limit.`;
+  }
+
+  if (/^%PDF-/i.test(html) || html.includes('\0')) {
+    return 'HTML input appears to be binary data.';
+  }
+
+  const sample = html.slice(0, Math.min(html.length, 64 * 1024));
+  if (sample.length === 0) return undefined;
+
+  let suspiciousCharacterCount = 0;
+  for (let index = 0; index < sample.length; index += 1) {
+    const charCode = sample.charCodeAt(index);
+    if (
+      (charCode < 32 && charCode !== 9 && charCode !== 10 && charCode !== 12 && charCode !== 13)
+      || charCode === 127
+      || charCode === 0xfffd
+    ) {
+      suspiciousCharacterCount += 1;
+    }
+  }
+
+  if (suspiciousCharacterCount / sample.length > 0.01) {
+    return 'HTML input appears to be binary data.';
+  }
+
+  return undefined;
+}
+
 /**
  * Unescape script text.
  *
