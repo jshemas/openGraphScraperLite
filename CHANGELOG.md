@@ -1,5 +1,12 @@
 # Change Log
 
+## 3.0.0
+
+- Syncing project with `open-graph-scraper`
+- Supports Node22 and above going forward
+- Reject oversized or binary HTML before Cheerio parsing to prevent event-loop blocking and HTML exceeding the 10 MiB limit.
+- Updating dependencies
+
 ## 2.1.1
 
 - Updating dependencies

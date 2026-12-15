@@ -1,15 +1,33 @@
 import { expect } from 'chai';
 
-/* eslint-disable mocha/no-setup-in-describe */
 import {
+  defaultUrlValidatorSettings as defaultSettings,
   findImageTypeFromUrl,
   isCustomMetaTagsValid,
   isImageTypeValid,
+  isUrlValid,
   optionSetup,
   removeNestedUndefinedValues,
+  unescapeScriptText,
 } from '../../lib/utils';
 
 describe('utils', function () {
+  describe('isUrlValid', function () {
+    it('returns true for a valid URL', function () {
+      expect(isUrlValid('https://example.com', defaultSettings)).to.eql(true);
+    });
+
+    it('returns false for an empty or invalid URL', function () {
+      expect(isUrlValid('', defaultSettings)).to.eql(false);
+      expect(isUrlValid('not a URL', defaultSettings)).to.eql(false);
+    });
+
+    it('returns false when the value is not a string', function () {
+      // @ts-ignore
+      expect(isUrlValid(null, defaultSettings)).to.eql(false);
+    });
+  });
+
   describe('findImageTypeFromUrl', function () {
     it('foobar.com/image.png?test=true', function () {
       const type = findImageTypeFromUrl('foobar.com/image.png?test=true');
@@ -34,6 +52,10 @@ describe('utils', function () {
     it('empty string', function () {
       const type = findImageTypeFromUrl('');
       expect(type).to.eql('');
+    });
+
+    it('normalizes case and ignores URL fragments', function () {
+      expect(findImageTypeFromUrl('https://example.com/image.PNG#preview')).to.eql('png');
     });
   });
 
@@ -79,6 +101,12 @@ describe('utils', function () {
   });
 
   describe('isCustomMetaTagsValid', function () {
+    it('when passing a non-array into isCustomMetaTagsValid', function () {
+      // @ts-ignore
+      const response = isCustomMetaTagsValid({});
+      expect(response).to.eql(false);
+    });
+
     it('when passing a valid custom tag into isCustomMetaTagsValid', function () {
       const response = isCustomMetaTagsValid([{
         multiple: false,
@@ -88,9 +116,15 @@ describe('utils', function () {
       expect(response).to.eql(true);
     });
 
-    it('when passing a enpty array into isCustomMetaTagsValid', function () {
+    it('when passing an empty array into isCustomMetaTagsValid', function () {
       const response = isCustomMetaTagsValid([]);
       expect(response).to.eql(true);
+    });
+
+    it('rejects null custom tags without throwing', function () {
+      // @ts-ignore
+      const response = isCustomMetaTagsValid([null]);
+      expect(response).to.eql(false);
     });
 
     it('when passing a custom tag missing property into isCustomMetaTagsValid', function () {
@@ -112,6 +146,26 @@ describe('utils', function () {
       expect(response).to.eql(false);
     });
 
+    it('when passing a custom tag missing multiple into isCustomMetaTagsValid', function () {
+      // @ts-ignore
+      const response = isCustomMetaTagsValid([{
+        property: 'foo',
+        fieldName: 'fooTag',
+      }]);
+      expect(response).to.eql(false);
+    });
+
+    it('when passing a custom tag with invalid multiple and property types into isCustomMetaTagsValid', function () {
+      const response = isCustomMetaTagsValid([{
+        // @ts-ignore
+        multiple: 'false',
+        // @ts-ignore
+        property: true,
+        fieldName: 'fooTag',
+      }]);
+      expect(response).to.eql(false);
+    });
+
     it('when passing a valid and invalid custom tag into isCustomMetaTagsValid', function () {
       // @ts-ignore
       const response = isCustomMetaTagsValid([{
@@ -129,6 +183,21 @@ describe('utils', function () {
       // @ts-ignore
       const response = isCustomMetaTagsValid(['foo', 'bar']);
       expect(response).to.eql(false);
+    });
+  });
+
+  describe('unescapeScriptText', function () {
+    it('is needed because `JSON.parse()` is not able to parse string with \\xHH', function () {
+      expect(JSON.parse('"\\u2611"')).to.eql('☑');
+      expect(() => {
+        JSON.parse('"\\x26"');
+      }).to.throw(SyntaxError);
+    });
+
+    it('should unescape script text', function () {
+      expect(unescapeScriptText('"\\x27"')).to.eql('"\'"');
+      expect(unescapeScriptText('"\\x26"')).to.eql('"&"');
+      expect(unescapeScriptText('"\\x22"')).to.eql('"\\""');
     });
   });
 });

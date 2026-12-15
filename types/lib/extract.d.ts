@@ -1,10 +1,10 @@
-import type { OgObjectInteral, OpenGraphScraperOptions } from './types';
+import type { OgObjectInternal, OpenGraphScraperOptions } from './types';
 /**
  * extract all of the meta tags needed for ogs
  *
- * @param {sting} body - the body of the fetch request
+ * @param {string} body - the body of the fetch request
  * @param {object} options - options for ogs
  * @return {object} object with ogs results
  *
  */
-export default function extractMetaTags(body: string, options: OpenGraphScraperOptions): OgObjectInteral;
+export default function extractMetaTags(body: string, options: OpenGraphScraperOptions): OgObjectInternal;
