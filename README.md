@@ -131,3 +131,15 @@ ogs(options)
     console.log('hostnameMetaTag:', result.customMetaTags.hostnameMetaTag); // hostnameMetaTag: github.com
   })
 ```
+
+## Support
+
+If open-graph-scraper helps your project, please consider [sponsoring its maintenance](https://github.com/sponsors/jshemas). Sponsorship supports dependency updates, bug fixes, compatibility testing, documentation, and improvements to the library.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for security reporting instructions.
