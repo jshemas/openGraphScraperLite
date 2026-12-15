@@ -614,15 +614,15 @@ describe('static check meta tags', function () {
     /* eslint-disable max-len */
     const metaHTML = `<html><head>
       <meta charset="utf-8">
-      <meta property="og:title" content="ã€æ¥½å¤©å¸‚å ´ã€‘Shopping is Entertainment! ï¼š ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆæœ€å¤§ç´šã®é€šä¿¡è²©å£²ã€é€šè²©ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£">
-      <meta property="og:description" content="æ¥½å¤©å¸‚å ´ã¯ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆé€šè²©ãŒæ¥½ã—ã‚ã‚‹ç·åˆã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ãƒ¢ãƒ¼ãƒ«ã€‚æ¥½å¤©ã‚¹ãƒ¼ãƒ‘ãƒ¼ãƒã‚¤ãƒ³ãƒˆãŒã©ã‚“ã©ã‚“è²¯ã¾ã‚‹ï¼ä½¿ãˆã‚‹ï¼æ¯Žæ—¥ãŠå¾—ãªã‚¯ãƒ¼ãƒãƒ³ã‚‚ã€‚ã‚ã™æ¥½åˆ©ç”¨ã§ç¿Œæ—¥ã«ãŠå±Šã‘ã€‚é£Ÿå“ã‹ã‚‰å®¶é›»ã€ãƒ•ã‚¡ãƒƒã‚·ãƒ§ãƒ³ã€ãƒ™ãƒ“ãƒ¼ç”¨å“ã€ã‚³ã‚¹ãƒ¡ã¾ã§ã€å……å®Ÿã®å“æƒãˆã€‚">
+      <meta property="og:title" content="【楽天市場】Shopping is Entertainment! ： インターネット最大級の通信販売、通販オンラインショッピングコミュニティ">
+      <meta property="og:description" content="楽天市場はインターネット通販が楽しめる総合ショッピングモール。楽天スーパーポイントがどんどん貯まる！使える！毎日お得なクーポンも。あす楽利用で翌日にお届け。食品から家電、ファッション、ベビー用品、コスメまで、充実の品揃え。">
       <meta property="og:image" content="https://web.archive.org/web/20170913045814im_/https://r.r10s.jp/com/img/home/top/ogp.png">
       <meta property="og:type" content="website">
-      <meta property="og:site_name" content="æ¥½å¤©å¸‚å ´">
+      <meta property="og:site_name" content="楽天市場">
       <meta name="twitter:card" content="summary">
       <meta name="twitter:site" content="@RakutenJP">
-      <meta name="twitter:title" content="ã€æ¥½å¤©å¸‚å ´ã€‘Shopping is Entertainment! ï¼š ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆæœ€å¤§ç´šã®é€šä¿¡è²©å£²ã€é€šè²©ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£">
-      <meta name="twitter:description" content="æ¥½å¤©å¸‚å ´ã¯ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆé€šè²©ãŒæ¥½ã—ã‚ã‚‹ç·åˆã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ãƒ¢ãƒ¼ãƒ«ã€‚æ¥½å¤©ã‚¹ãƒ¼ãƒ‘ãƒ¼ãƒã‚¤ãƒ³ãƒˆãŒã©ã‚“ã©ã‚“è²¯ã¾ã‚‹ï¼ä½¿ãˆã‚‹ï¼æ¯Žæ—¥ãŠå¾—ãªã‚¯ãƒ¼ãƒãƒ³ã‚‚ã€‚ã‚ã™æ¥½åˆ©ç”¨ã§ç¿Œæ—¥ã«ãŠå±Šã‘ã€‚é£Ÿå“ã‹ã‚‰å®¶é›»ã€ãƒ•ã‚¡ãƒƒã‚·ãƒ§ãƒ³ã€ãƒ™ãƒ“ãƒ¼ç”¨å“ã€ã‚³ã‚¹ãƒ¡ã¾ã§ã€å……å®Ÿã®å“æƒãˆã€‚">
+      <meta name="twitter:title" content="【楽天市場】Shopping is Entertainment! ： インターネット最大級の通信販売、通販オンラインショッピングコミュニティ">
+      <meta name="twitter:description" content="楽天市場はインターネット通販が楽しめる総合ショッピングモール。楽天スーパーポイントがどんどん貯まる！使える！毎日お得なクーポンも。あす楽利用で翌日にお届け。食品から家電、ファッション、ベビー用品、コスメまで、充実の品揃え。">
       <meta name="twitter:image:src" content="https://r.r10s.jp/com/img/home/top/ogp.png">
     </head></html>`;
     /* eslint-enable max-len */
@@ -631,14 +631,14 @@ describe('static check meta tags', function () {
     return ogs({ html: metaHTML })
       .then(function (data) {
         expect(data.result.success).to.be.eql(true);
-        expect(data.result.ogTitle).to.be.eql('ã€æ¥½å¤©å¸‚å ´ã€‘Shopping is Entertainment! ï¼š ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆæœ€å¤§ç´šã®é€šä¿¡è²©å£²ã€é€šè²©ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£');
-        expect(data.result.ogDescription).to.be.eql('æ¥½å¤©å¸‚å ´ã¯ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆé€šè²©ãŒæ¥½ã—ã‚ã‚‹ç·åˆã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ãƒ¢ãƒ¼ãƒ«ã€‚æ¥½å¤©ã‚¹ãƒ¼ãƒ‘ãƒ¼ãƒã‚¤ãƒ³ãƒˆãŒã©ã‚“ã©ã‚“è²¯ã¾ã‚‹ï¼ä½¿ãˆã‚‹ï¼æ¯Žæ—¥ãŠå¾—ãªã‚¯ãƒ¼ãƒãƒ³ã‚‚ã€‚ã‚ã™æ¥½åˆ©ç”¨ã§ç¿Œæ—¥ã«ãŠå±Šã‘ã€‚é£Ÿå“ã‹ã‚‰å®¶é›»ã€ãƒ•ã‚¡ãƒƒã‚·ãƒ§ãƒ³ã€ãƒ™ãƒ“ãƒ¼ç”¨å“ã€ã‚³ã‚¹ãƒ¡ã¾ã§ã€å……å®Ÿã®å“æƒãˆã€‚');
+        expect(data.result.ogTitle).to.be.eql('【楽天市場】Shopping is Entertainment! ： インターネット最大級の通信販売、通販オンラインショッピングコミュニティ');
+        expect(data.result.ogDescription).to.be.eql('楽天市場はインターネット通販が楽しめる総合ショッピングモール。楽天スーパーポイントがどんどん貯まる！使える！毎日お得なクーポンも。あす楽利用で翌日にお届け。食品から家電、ファッション、ベビー用品、コスメまで、充実の品揃え。');
         expect(data.result.ogType).to.be.eql('website');
-        expect(data.result.ogSiteName).to.be.eql('æ¥½å¤©å¸‚å ´');
+        expect(data.result.ogSiteName).to.be.eql('楽天市場');
         expect(data.result.twitterCard).to.be.eql('summary');
         expect(data.result.twitterSite).to.be.eql('@RakutenJP');
-        expect(data.result.twitterTitle).to.be.eql('ã€æ¥½å¤©å¸‚å ´ã€‘Shopping is Entertainment! ï¼š ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆæœ€å¤§ç´šã®é€šä¿¡è²©å£²ã€é€šè²©ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£');
-        expect(data.result.twitterDescription).to.be.eql('æ¥½å¤©å¸‚å ´ã¯ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆé€šè²©ãŒæ¥½ã—ã‚ã‚‹ç·åˆã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ãƒ¢ãƒ¼ãƒ«ã€‚æ¥½å¤©ã‚¹ãƒ¼ãƒ‘ãƒ¼ãƒã‚¤ãƒ³ãƒˆãŒã©ã‚“ã©ã‚“è²¯ã¾ã‚‹ï¼ä½¿ãˆã‚‹ï¼æ¯Žæ—¥ãŠå¾—ãªã‚¯ãƒ¼ãƒãƒ³ã‚‚ã€‚ã‚ã™æ¥½åˆ©ç”¨ã§ç¿Œæ—¥ã«ãŠå±Šã‘ã€‚é£Ÿå“ã‹ã‚‰å®¶é›»ã€ãƒ•ã‚¡ãƒƒã‚·ãƒ§ãƒ³ã€ãƒ™ãƒ“ãƒ¼ç”¨å“ã€ã‚³ã‚¹ãƒ¡ã¾ã§ã€å……å®Ÿã®å“æƒãˆã€‚');
+        expect(data.result.twitterTitle).to.be.eql('【楽天市場】Shopping is Entertainment! ： インターネット最大級の通信販売、通販オンラインショッピングコミュニティ');
+        expect(data.result.twitterDescription).to.be.eql('楽天市場はインターネット通販が楽しめる総合ショッピングモール。楽天スーパーポイントがどんどん貯まる！使える！毎日お得なクーポンも。あす楽利用で翌日にお届け。食品から家電、ファッション、ベビー用品、コスメまで、充実の品揃え。');
         expect(data.result.ogImage).to.be.eql([{
           url: 'https://web.archive.org/web/20170913045814im_/https://r.r10s.jp/com/img/home/top/ogp.png',
           type: 'png',
@@ -655,15 +655,15 @@ describe('static check meta tags', function () {
     /* eslint-disable max-len */
     const metaHTML = `<html><head>
       <meta charset="sjis">
-      <meta property="og:title" content="ã€æ¥½å¤©å¸‚å ´ã€‘Shopping is Entertainment! ï¼š ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆæœ€å¤§ç´šã®é€šä¿¡è²©å£²ã€é€šè²©ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£">
-      <meta property="og:description" content="æ¥½å¤©å¸‚å ´ã¯ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆé€šè²©ãŒæ¥½ã—ã‚ã‚‹ç·åˆã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ãƒ¢ãƒ¼ãƒ«ã€‚æ¥½å¤©ã‚¹ãƒ¼ãƒ‘ãƒ¼ãƒã‚¤ãƒ³ãƒˆãŒã©ã‚“ã©ã‚“è²¯ã¾ã‚‹ï¼ä½¿ãˆã‚‹ï¼æ¯Žæ—¥ãŠå¾—ãªã‚¯ãƒ¼ãƒãƒ³ã‚‚ã€‚ã‚ã™æ¥½åˆ©ç”¨ã§ç¿Œæ—¥ã«ãŠå±Šã‘ã€‚é£Ÿå“ã‹ã‚‰å®¶é›»ã€ãƒ•ã‚¡ãƒƒã‚·ãƒ§ãƒ³ã€ãƒ™ãƒ“ãƒ¼ç”¨å“ã€ã‚³ã‚¹ãƒ¡ã¾ã§ã€å……å®Ÿã®å“æƒãˆã€‚">
+      <meta property="og:title" content="【楽天市場】Shopping is Entertainment! ： インターネット最大級の通信販売、通販オンラインショッピングコミュニティ">
+      <meta property="og:description" content="楽天市場はインターネット通販が楽しめる総合ショッピングモール。楽天スーパーポイントがどんどん貯まる！使える！毎日お得なクーポンも。あす楽利用で翌日にお届け。食品から家電、ファッション、ベビー用品、コスメまで、充実の品揃え。">
       <meta property="og:image" content="https://web.archive.org/web/20170913045814im_/https://r.r10s.jp/com/img/home/top/ogp.png">
       <meta property="og:type" content="website">
-      <meta property="og:site_name" content="æ¥½å¤©å¸‚å ´">
+      <meta property="og:site_name" content="楽天市場">
       <meta name="twitter:card" content="summary">
       <meta name="twitter:site" content="@RakutenJP">
-      <meta name="twitter:title" content="ã€æ¥½å¤©å¸‚å ´ã€‘Shopping is Entertainment! ï¼š ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆæœ€å¤§ç´šã®é€šä¿¡è²©å£²ã€é€šè²©ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£">
-      <meta name="twitter:description" content="æ¥½å¤©å¸‚å ´ã¯ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆé€šè²©ãŒæ¥½ã—ã‚ã‚‹ç·åˆã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ãƒ¢ãƒ¼ãƒ«ã€‚æ¥½å¤©ã‚¹ãƒ¼ãƒ‘ãƒ¼ãƒã‚¤ãƒ³ãƒˆãŒã©ã‚“ã©ã‚“è²¯ã¾ã‚‹ï¼ä½¿ãˆã‚‹ï¼æ¯Žæ—¥ãŠå¾—ãªã‚¯ãƒ¼ãƒãƒ³ã‚‚ã€‚ã‚ã™æ¥½åˆ©ç”¨ã§ç¿Œæ—¥ã«ãŠå±Šã‘ã€‚é£Ÿå“ã‹ã‚‰å®¶é›»ã€ãƒ•ã‚¡ãƒƒã‚·ãƒ§ãƒ³ã€ãƒ™ãƒ“ãƒ¼ç”¨å“ã€ã‚³ã‚¹ãƒ¡ã¾ã§ã€å……å®Ÿã®å“æƒãˆã€‚">
+      <meta name="twitter:title" content="【楽天市場】Shopping is Entertainment! ： インターネット最大級の通信販売、通販オンラインショッピングコミュニティ">
+      <meta name="twitter:description" content="楽天市場はインターネット通販が楽しめる総合ショッピングモール。楽天スーパーポイントがどんどん貯まる！使える！毎日お得なクーポンも。あす楽利用で翌日にお届け。食品から家電、ファッション、ベビー用品、コスメまで、充実の品揃え。">
       <meta name="twitter:image:src" content="https://r.r10s.jp/com/img/home/top/ogp.png">
     </head></html>`;
     /* eslint-enable max-len */
@@ -672,14 +672,14 @@ describe('static check meta tags', function () {
     return ogs({ html: metaHTML })
       .then(function (data) {
         expect(data.result.success).to.be.eql(true);
-        expect(data.result.ogTitle).to.be.eql('ã€æ¥½å¤©å¸‚å ´ã€‘Shopping is Entertainment! ï¼š ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆæœ€å¤§ç´šã®é€šä¿¡è²©å£²ã€é€šè²©ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£');
-        expect(data.result.ogDescription).to.be.eql('æ¥½å¤©å¸‚å ´ã¯ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆé€šè²©ãŒæ¥½ã—ã‚ã‚‹ç·åˆã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ãƒ¢ãƒ¼ãƒ«ã€‚æ¥½å¤©ã‚¹ãƒ¼ãƒ‘ãƒ¼ãƒã‚¤ãƒ³ãƒˆãŒã©ã‚“ã©ã‚“è²¯ã¾ã‚‹ï¼ä½¿ãˆã‚‹ï¼æ¯Žæ—¥ãŠå¾—ãªã‚¯ãƒ¼ãƒãƒ³ã‚‚ã€‚ã‚ã™æ¥½åˆ©ç”¨ã§ç¿Œæ—¥ã«ãŠå±Šã‘ã€‚é£Ÿå“ã‹ã‚‰å®¶é›»ã€ãƒ•ã‚¡ãƒƒã‚·ãƒ§ãƒ³ã€ãƒ™ãƒ“ãƒ¼ç”¨å“ã€ã‚³ã‚¹ãƒ¡ã¾ã§ã€å……å®Ÿã®å“æƒãˆã€‚');
+        expect(data.result.ogTitle).to.be.eql('【楽天市場】Shopping is Entertainment! ： インターネット最大級の通信販売、通販オンラインショッピングコミュニティ');
+        expect(data.result.ogDescription).to.be.eql('楽天市場はインターネット通販が楽しめる総合ショッピングモール。楽天スーパーポイントがどんどん貯まる！使える！毎日お得なクーポンも。あす楽利用で翌日にお届け。食品から家電、ファッション、ベビー用品、コスメまで、充実の品揃え。');
         expect(data.result.ogType).to.be.eql('website');
-        expect(data.result.ogSiteName).to.be.eql('æ¥½å¤©å¸‚å ´');
+        expect(data.result.ogSiteName).to.be.eql('楽天市場');
         expect(data.result.twitterCard).to.be.eql('summary');
         expect(data.result.twitterSite).to.be.eql('@RakutenJP');
-        expect(data.result.twitterTitle).to.be.eql('ã€æ¥½å¤©å¸‚å ´ã€‘Shopping is Entertainment! ï¼š ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆæœ€å¤§ç´šã®é€šä¿¡è²©å£²ã€é€šè²©ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£');
-        expect(data.result.twitterDescription).to.be.eql('æ¥½å¤©å¸‚å ´ã¯ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆé€šè²©ãŒæ¥½ã—ã‚ã‚‹ç·åˆã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ãƒ¢ãƒ¼ãƒ«ã€‚æ¥½å¤©ã‚¹ãƒ¼ãƒ‘ãƒ¼ãƒã‚¤ãƒ³ãƒˆãŒã©ã‚“ã©ã‚“è²¯ã¾ã‚‹ï¼ä½¿ãˆã‚‹ï¼æ¯Žæ—¥ãŠå¾—ãªã‚¯ãƒ¼ãƒãƒ³ã‚‚ã€‚ã‚ã™æ¥½åˆ©ç”¨ã§ç¿Œæ—¥ã«ãŠå±Šã‘ã€‚é£Ÿå“ã‹ã‚‰å®¶é›»ã€ãƒ•ã‚¡ãƒƒã‚·ãƒ§ãƒ³ã€ãƒ™ãƒ“ãƒ¼ç”¨å“ã€ã‚³ã‚¹ãƒ¡ã¾ã§ã€å……å®Ÿã®å“æƒãˆã€‚');
+        expect(data.result.twitterTitle).to.be.eql('【楽天市場】Shopping is Entertainment! ： インターネット最大級の通信販売、通販オンラインショッピングコミュニティ');
+        expect(data.result.twitterDescription).to.be.eql('楽天市場はインターネット通販が楽しめる総合ショッピングモール。楽天スーパーポイントがどんどん貯まる！使える！毎日お得なクーポンも。あす楽利用で翌日にお届け。食品から家電、ファッション、ベビー用品、コスメまで、充実の品揃え。');
         expect(data.result.ogImage).to.be.eql([{
           url: 'https://web.archive.org/web/20170913045814im_/https://r.r10s.jp/com/img/home/top/ogp.png',
           type: 'png',
@@ -696,15 +696,15 @@ describe('static check meta tags', function () {
     /* eslint-disable max-len */
     const metaHTML = `<html><head>
       <meta charset="euc-jp">
-      <meta property="og:title" content="ã€æ¥½å¤©å¸‚å ´ã€‘Shopping is Entertainment! ï¼š ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆæœ€å¤§ç´šã®é€šä¿¡è²©å£²ã€é€šè²©ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£">
-      <meta property="og:description" content="æ¥½å¤©å¸‚å ´ã¯ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆé€šè²©ãŒæ¥½ã—ã‚ã‚‹ç·åˆã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ãƒ¢ãƒ¼ãƒ«ã€‚æ¥½å¤©ã‚¹ãƒ¼ãƒ‘ãƒ¼ãƒã‚¤ãƒ³ãƒˆãŒã©ã‚“ã©ã‚“è²¯ã¾ã‚‹ï¼ä½¿ãˆã‚‹ï¼æ¯Žæ—¥ãŠå¾—ãªã‚¯ãƒ¼ãƒãƒ³ã‚‚ã€‚ã‚ã™æ¥½åˆ©ç”¨ã§ç¿Œæ—¥ã«ãŠå±Šã‘ã€‚é£Ÿå“ã‹ã‚‰å®¶é›»ã€ãƒ•ã‚¡ãƒƒã‚·ãƒ§ãƒ³ã€ãƒ™ãƒ“ãƒ¼ç”¨å“ã€ã‚³ã‚¹ãƒ¡ã¾ã§ã€å……å®Ÿã®å“æƒãˆã€‚">
+      <meta property="og:title" content="【楽天市場】Shopping is Entertainment! ： インターネット最大級の通信販売、通販オンラインショッピングコミュニティ">
+      <meta property="og:description" content="楽天市場はインターネット通販が楽しめる総合ショッピングモール。楽天スーパーポイントがどんどん貯まる！使える！毎日お得なクーポンも。あす楽利用で翌日にお届け。食品から家電、ファッション、ベビー用品、コスメまで、充実の品揃え。">
       <meta property="og:image" content="https://web.archive.org/web/20170913045814im_/https://r.r10s.jp/com/img/home/top/ogp.png">
       <meta property="og:type" content="website">
-      <meta property="og:site_name" content="æ¥½å¤©å¸‚å ´">
+      <meta property="og:site_name" content="楽天市場">
       <meta name="twitter:card" content="summary">
       <meta name="twitter:site" content="@RakutenJP">
-      <meta name="twitter:title" content="ã€æ¥½å¤©å¸‚å ´ã€‘Shopping is Entertainment! ï¼š ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆæœ€å¤§ç´šã®é€šä¿¡è²©å£²ã€é€šè²©ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£">
-      <meta name="twitter:description" content="æ¥½å¤©å¸‚å ´ã¯ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆé€šè²©ãŒæ¥½ã—ã‚ã‚‹ç·åˆã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ãƒ¢ãƒ¼ãƒ«ã€‚æ¥½å¤©ã‚¹ãƒ¼ãƒ‘ãƒ¼ãƒã‚¤ãƒ³ãƒˆãŒã©ã‚“ã©ã‚“è²¯ã¾ã‚‹ï¼ä½¿ãˆã‚‹ï¼æ¯Žæ—¥ãŠå¾—ãªã‚¯ãƒ¼ãƒãƒ³ã‚‚ã€‚ã‚ã™æ¥½åˆ©ç”¨ã§ç¿Œæ—¥ã«ãŠå±Šã‘ã€‚é£Ÿå“ã‹ã‚‰å®¶é›»ã€ãƒ•ã‚¡ãƒƒã‚·ãƒ§ãƒ³ã€ãƒ™ãƒ“ãƒ¼ç”¨å“ã€ã‚³ã‚¹ãƒ¡ã¾ã§ã€å……å®Ÿã®å“æƒãˆã€‚">
+      <meta name="twitter:title" content="【楽天市場】Shopping is Entertainment! ： インターネット最大級の通信販売、通販オンラインショッピングコミュニティ">
+      <meta name="twitter:description" content="楽天市場はインターネット通販が楽しめる総合ショッピングモール。楽天スーパーポイントがどんどん貯まる！使える！毎日お得なクーポンも。あす楽利用で翌日にお届け。食品から家電、ファッション、ベビー用品、コスメまで、充実の品揃え。">
       <meta name="twitter:image:src" content="https://r.r10s.jp/com/img/home/top/ogp.png">
     </head></html>`;
     /* eslint-enable max-len */
@@ -713,14 +713,14 @@ describe('static check meta tags', function () {
     return ogs({ html: metaHTML })
       .then(function (data) {
         expect(data.result.success).to.be.eql(true);
-        expect(data.result.ogTitle).to.be.eql('ã€æ¥½å¤©å¸‚å ´ã€‘Shopping is Entertainment! ï¼š ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆæœ€å¤§ç´šã®é€šä¿¡è²©å£²ã€é€šè²©ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£');
-        expect(data.result.ogDescription).to.be.eql('æ¥½å¤©å¸‚å ´ã¯ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆé€šè²©ãŒæ¥½ã—ã‚ã‚‹ç·åˆã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ãƒ¢ãƒ¼ãƒ«ã€‚æ¥½å¤©ã‚¹ãƒ¼ãƒ‘ãƒ¼ãƒã‚¤ãƒ³ãƒˆãŒã©ã‚“ã©ã‚“è²¯ã¾ã‚‹ï¼ä½¿ãˆã‚‹ï¼æ¯Žæ—¥ãŠå¾—ãªã‚¯ãƒ¼ãƒãƒ³ã‚‚ã€‚ã‚ã™æ¥½åˆ©ç”¨ã§ç¿Œæ—¥ã«ãŠå±Šã‘ã€‚é£Ÿå“ã‹ã‚‰å®¶é›»ã€ãƒ•ã‚¡ãƒƒã‚·ãƒ§ãƒ³ã€ãƒ™ãƒ“ãƒ¼ç”¨å“ã€ã‚³ã‚¹ãƒ¡ã¾ã§ã€å……å®Ÿã®å“æƒãˆã€‚');
+        expect(data.result.ogTitle).to.be.eql('【楽天市場】Shopping is Entertainment! ： インターネット最大級の通信販売、通販オンラインショッピングコミュニティ');
+        expect(data.result.ogDescription).to.be.eql('楽天市場はインターネット通販が楽しめる総合ショッピングモール。楽天スーパーポイントがどんどん貯まる！使える！毎日お得なクーポンも。あす楽利用で翌日にお届け。食品から家電、ファッション、ベビー用品、コスメまで、充実の品揃え。');
         expect(data.result.ogType).to.be.eql('website');
-        expect(data.result.ogSiteName).to.be.eql('æ¥½å¤©å¸‚å ´');
+        expect(data.result.ogSiteName).to.be.eql('楽天市場');
         expect(data.result.twitterCard).to.be.eql('summary');
         expect(data.result.twitterSite).to.be.eql('@RakutenJP');
-        expect(data.result.twitterTitle).to.be.eql('ã€æ¥½å¤©å¸‚å ´ã€‘Shopping is Entertainment! ï¼š ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆæœ€å¤§ç´šã®é€šä¿¡è²©å£²ã€é€šè²©ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£');
-        expect(data.result.twitterDescription).to.be.eql('æ¥½å¤©å¸‚å ´ã¯ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆé€šè²©ãŒæ¥½ã—ã‚ã‚‹ç·åˆã‚·ãƒ§ãƒƒãƒ”ãƒ³ã‚°ãƒ¢ãƒ¼ãƒ«ã€‚æ¥½å¤©ã‚¹ãƒ¼ãƒ‘ãƒ¼ãƒã‚¤ãƒ³ãƒˆãŒã©ã‚“ã©ã‚“è²¯ã¾ã‚‹ï¼ä½¿ãˆã‚‹ï¼æ¯Žæ—¥ãŠå¾—ãªã‚¯ãƒ¼ãƒãƒ³ã‚‚ã€‚ã‚ã™æ¥½åˆ©ç”¨ã§ç¿Œæ—¥ã«ãŠå±Šã‘ã€‚é£Ÿå“ã‹ã‚‰å®¶é›»ã€ãƒ•ã‚¡ãƒƒã‚·ãƒ§ãƒ³ã€ãƒ™ãƒ“ãƒ¼ç”¨å“ã€ã‚³ã‚¹ãƒ¡ã¾ã§ã€å……å®Ÿã®å“æƒãˆã€‚');
+        expect(data.result.twitterTitle).to.be.eql('【楽天市場】Shopping is Entertainment! ： インターネット最大級の通信販売、通販オンラインショッピングコミュニティ');
+        expect(data.result.twitterDescription).to.be.eql('楽天市場はインターネット通販が楽しめる総合ショッピングモール。楽天スーパーポイントがどんどん貯まる！使える！毎日お得なクーポンも。あす楽利用で翌日にお届け。食品から家電、ファッション、ベビー用品、コスメまで、充実の品揃え。');
         expect(data.result.ogImage).to.be.eql([{
           url: 'https://web.archive.org/web/20170913045814im_/https://r.r10s.jp/com/img/home/top/ogp.png',
           type: 'png',
