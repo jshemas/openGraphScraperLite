@@ -1,5 +1,5 @@
-import { expect } from 'chai';
-import sinon from 'sinon';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 
 import ogs from '../../index';
 import setOptionsAndReturnOpenGraphResults from '../../lib/openGraphScraper';
@@ -53,67 +53,61 @@ const encodingHTML = `
     </body>
   </html>`;
 
-const sandbox = sinon.createSandbox();
-
 describe('return ogs', function () {
-  afterEach(function () {
-    sandbox.restore();
-  });
-
-  context('should be able to hit site and find OG title info', function () {
+  describe('should be able to hit site and find OG title info', function () {
     it('with html', function () {
       return ogs({ html: basicHTML })
         .then(function (data) {
-          expect(data.result.success).to.be.eql(true);
-          expect(data.result.ogTitle).to.be.eql('test page');
-          expect(data.html).to.be.eql(basicHTML);
+          assert.deepStrictEqual(data.result.success, true);
+          assert.deepStrictEqual(data.result.ogTitle, 'test page');
+          assert.deepStrictEqual(data.html, basicHTML);
         });
     });
 
     it('with encoding set to null (this has been deprecated, but should still work)', function () {
       return ogs({ html: encodingHTML })
         .then(function (data) {
-          expect(data.result.success).to.be.eql(true);
-          expect(data.result.charset).to.be.eql('UTF-8');
-          expect(data.result.ogTitle).to.be.eql('тестовая страница');
-          expect(data.result.ogDescription).to.be.eql('привет тестовая страница<');
-          expect(data.html).to.be.eql(encodingHTML);
+          assert.deepStrictEqual(data.result.success, true);
+          assert.deepStrictEqual(data.result.charset, 'UTF-8');
+          assert.deepStrictEqual(data.result.ogTitle, 'тестовая страница');
+          assert.deepStrictEqual(data.result.ogDescription, 'привет тестовая страница<');
+          assert.deepStrictEqual(data.html, encodingHTML);
         });
     });
 
     it('when there is more then one image', function () {
       return ogs({ html: multipleImageHTML })
         .then(function (data) {
-          expect(data.result.success).to.be.eql(true);
-          expect(data.result.ogTitle).to.be.eql('test page');
-          expect(data.result.ogImage).to.be.eql([{
+          assert.deepStrictEqual(data.result.success, true);
+          assert.deepStrictEqual(data.result.ogTitle, 'test page');
+          assert.deepStrictEqual(data.result.ogImage, [{
             url: 'test1.png',
             type: 'png',
           }, {
             url: 'test2.png',
             type: 'png',
           }]);
-          expect(data.html).to.be.eql(multipleImageHTML);
+          assert.deepStrictEqual(data.html, multipleImageHTML);
         });
     });
 
     it('when meta description exist while og description does not', function () {
       return ogs({ html: metaDescriptionHTML })
         .then(function (data) {
-          expect(data.result.success).to.be.eql(true);
-          expect(data.result.ogTitle).to.be.eql('test page');
-          expect(data.result.ogDescription).to.be.eql('test description from meta');
-          expect(data.html).to.be.eql(metaDescriptionHTML);
+          assert.deepStrictEqual(data.result.success, true);
+          assert.deepStrictEqual(data.result.ogTitle, 'test page');
+          assert.deepStrictEqual(data.result.ogDescription, 'test description from meta');
+          assert.deepStrictEqual(data.html, metaDescriptionHTML);
         });
     });
 
     it('using onlyGetOpenGraphInfo', function () {
       return ogs({ html: metaDescriptionHTML, onlyGetOpenGraphInfo: true })
         .then(function (data) {
-          expect(data.result.success).to.be.eql(true);
-          expect(data.result.ogTitle).to.be.eql(undefined);
-          expect(data.result.ogDescription).to.be.eql(undefined);
-          expect(data.html).to.be.eql(metaDescriptionHTML);
+          assert.deepStrictEqual(data.result.success, true);
+          assert.deepStrictEqual(data.result.ogTitle, undefined);
+          assert.deepStrictEqual(data.result.ogDescription, undefined);
+          assert.deepStrictEqual(data.html, metaDescriptionHTML);
         });
     });
 
@@ -128,11 +122,11 @@ describe('return ogs', function () {
 
       return ogs({ html: secureUrlHTML })
         .then(function (data) {
-          expect(data.result.success).to.be.eql(true);
-          expect(data.result.ogImage).to.be.eql([{
+          assert.deepStrictEqual(data.result.success, true);
+          assert.deepStrictEqual(data.result.ogImage, [{
             url: 'test1.png', type: 'png',
           }]);
-          expect(data.html).to.be.eql(secureUrlHTML);
+          assert.deepStrictEqual(data.html, secureUrlHTML);
         });
     });
 
@@ -146,9 +140,9 @@ describe('return ogs', function () {
 
       return ogs({ html: missingContentHTML })
         .then(function (data) {
-          expect(data.result.success).to.be.eql(true);
-          expect(data.result.ogTitle).to.not.exist;
-          expect(data.html).to.be.eql(missingContentHTML);
+          assert.deepStrictEqual(data.result.success, true);
+          assert.ok(data.result.ogTitle == null);
+          assert.deepStrictEqual(data.html, missingContentHTML);
         });
     });
 
@@ -163,11 +157,11 @@ describe('return ogs', function () {
 
       return ogs({ html: secureUrlHTML })
         .then(function (data) {
-          expect(data.result.success).to.be.eql(true);
-          expect(data.result.ogImage).to.be.eql([{
+          assert.deepStrictEqual(data.result.success, true);
+          assert.deepStrictEqual(data.result.ogImage, [{
             url: 'test1.png', type: 'png',
           }]);
-          expect(data.html).to.be.eql(secureUrlHTML);
+          assert.deepStrictEqual(data.html, secureUrlHTML);
         });
     });
 
@@ -185,10 +179,10 @@ describe('return ogs', function () {
         }],
       })
         .then(function (data) {
-          expect(data.result.success).to.be.eql(true);
-          expect(data.result.customMetaTags?.fooTag).to.be.eql('bar');
-          expect(data.result.ogTitle).to.be.eql('test page');
-          expect(data.html).to.be.eql(basicHTML);
+          assert.deepStrictEqual(data.result.success, true);
+          assert.deepStrictEqual(data.result.customMetaTags?.fooTag, 'bar');
+          assert.deepStrictEqual(data.result.ogTitle, 'test page');
+          assert.deepStrictEqual(data.html, basicHTML);
         });
     });
 
@@ -202,15 +196,15 @@ describe('return ogs', function () {
         }],
       })
         .then(function (data) {
-          expect(data.result.success).to.be.eql(true);
-          expect(data.result.customMetaTags).to.be.undefined;
-          expect(data.result.ogTitle).to.be.eql('test page');
-          expect(data.html).to.be.eql(basicHTML);
+          assert.deepStrictEqual(data.result.success, true);
+          assert.strictEqual(data.result.customMetaTags, undefined);
+          assert.deepStrictEqual(data.result.ogTitle, 'test page');
+          assert.deepStrictEqual(data.html, basicHTML);
         });
     });
   });
 
-  context('should return the proper error data when the request fails', function () {
+  describe('should return the proper error data when the request fails', function () {
     it('rejects binary PDF input before parsing', async function () {
       const pdfBuffer = Buffer.alloc(100 * 1024);
       pdfBuffer.write('%PDF-1.4\n', 0);
@@ -220,11 +214,11 @@ describe('return ogs', function () {
 
       try {
         await ogs({ html: pdfBuffer.toString('utf8') });
-        expect('').to.be.eql('this should not happen');
+        assert.deepStrictEqual('', 'this should not happen');
       } catch (data) {
-        expect(data.error).to.be.eql(true);
-        expect(data.result.success).to.be.eql(false);
-        expect(data.result.error).to.eql('HTML input appears to be binary data.');
+        assert.deepStrictEqual(data.error, true);
+        assert.deepStrictEqual(data.result.success, false);
+        assert.deepStrictEqual(data.result.error, 'HTML input appears to be binary data.');
       }
     });
 
@@ -233,24 +227,24 @@ describe('return ogs', function () {
 
       try {
         await ogs({ html });
-        expect('').to.be.eql('this should not happen');
+        assert.deepStrictEqual('', 'this should not happen');
       } catch (data) {
-        expect(data.error).to.be.eql(true);
-        expect(data.result.success).to.be.eql(false);
-        expect(data.result.error).to.eql('HTML input exceeds the 10485760-character limit.');
+        assert.deepStrictEqual(data.error, true);
+        assert.deepStrictEqual(data.result.success, false);
+        assert.deepStrictEqual(data.result.error, 'HTML input exceeds the 10485760-character limit.');
       }
     });
 
     it('when trying to pass in empty html', async function () {
       try {
         await ogs({ html: '' });
-        expect('').to.be.eql('this should not happen');
+        assert.deepStrictEqual('', 'this should not happen');
       } catch (data) {
-        expect(data.error).to.be.eql(true);
-        expect(data.result.success).to.be.eql(false);
-        expect(data.result.error).to.eql('Must pass in `html` option.');
-        expect(data.result.errorDetails.toString()).to.eql('Error: Must pass in `html` option.');
-        expect(data.response).to.be.eql(undefined);
+        assert.deepStrictEqual(data.error, true);
+        assert.deepStrictEqual(data.result.success, false);
+        assert.deepStrictEqual(data.result.error, 'Must pass in `html` option.');
+        assert.deepStrictEqual(data.result.errorDetails.toString(), 'Error: Must pass in `html` option.');
+        assert.deepStrictEqual(data.response, undefined);
       };
     });
 
@@ -265,7 +259,7 @@ describe('return ogs', function () {
         error = caught as Error;
       }
 
-      expect(error?.message).to.equal('Invalid Custom Meta Tags');
+      assert.strictEqual(error?.message, 'Invalid Custom Meta Tags');
     });
   });
 });
