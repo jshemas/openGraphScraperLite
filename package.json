@@ -22,7 +22,7 @@
     "ci": "npm run eslint && npm run build && npm run build:declaration && npm run test",
     "eslint:fix": "eslint . --ext .js,.ts --fix",
     "eslint": "eslint . --ext .js,.ts",
-    "test:unit": "node --require ./tests/setup.cjs --require ts-node/register/transpile-only --test --test-concurrency=1 tests/unit/*.spec.ts",
+    "test:unit": "node --require ts-node/register/transpile-only --test --test-concurrency=1 tests/unit/*.spec.ts",
     "prepare": "npm run snyk-protect && npm run build",
     "snyk-protect": "snyk-protect",
     "test": "npm run test:unit"
