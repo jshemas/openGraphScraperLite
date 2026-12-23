@@ -23,8 +23,7 @@
     "eslint:fix": "eslint . --ext .js,.ts --fix",
     "eslint": "eslint . --ext .js,.ts",
     "test:unit": "node --require ts-node/register/transpile-only --test --test-concurrency=1 tests/unit/*.spec.ts",
-    "prepare": "npm run snyk-protect && npm run build",
-    "snyk-protect": "snyk-protect",
+    "prepare": "npm run build && npm run build:declaration",
     "test": "npm run test:unit"
   },
   "engines": {
@@ -47,7 +46,6 @@
   ],
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
-    "@snyk/protect": "^1.1309.1",
     "@types/node": "^22.20.8",
     "@typescript-eslint/eslint-plugin": "^8.76.0",
     "@typescript-eslint/parser": "^8.76.0",
@@ -89,6 +87,5 @@
     "twitter",
     "web scraping",
     "website preview"
-  ],
-  "snyk": true
+  ]
 }
