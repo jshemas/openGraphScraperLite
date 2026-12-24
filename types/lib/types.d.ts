@@ -1,8 +1,14 @@
+/**
+ * Successful result returned when the supplied HTML is parsed.
+ */
 export interface SuccessResult {
     error: false;
     html: string;
     result: OgObject;
 }
+/**
+ * Error shape used by the rejection error. Failed calls reject rather than resolve with this shape.
+ */
 export interface ErrorResult extends Error {
     error: true;
     html: undefined;
@@ -10,12 +16,13 @@ export interface ErrorResult extends Error {
 }
 export type OnlyGetOpenGraphInfoItem = 'image' | 'title' | 'description' | 'locale' | 'logo' | 'url' | 'favicon' | 'audioUrl' | 'date';
 /**
- * The options used by Open Graph Scraper Lite
+ * Options for parsing an HTML string with Open Graph Scraper Lite.
  *
- * @typeParam {string} [html] - You can pass in an HTML string to run ogs on it. (use without options.url)
- * @typeParam {boolean | OnlyGetOpenGraphInfoItem[]} [onlyGetOpenGraphInfo] - Only fetch open graph info and don't fall back on anything else.
- * @typeParam {CustomMetaTags} [customMetaTags] - Here you can define custom meta tags you want to scrape.
- * @typeParam {JSONLDOptions} [jsonLDOptions] - Options for the JSON-LD parser
+ * @property {string} [html] - HTML to parse. Required at runtime; this package does not fetch URLs.
+ * @property {boolean | OnlyGetOpenGraphInfoItem[]} [onlyGetOpenGraphInfo] - `true` disables all fallbacks.
+ * An array disables fallbacks only for the listed fields.
+ * @property {CustomMetaTags[]} [customMetaTags] - Custom metadata tags to extract.
+ * @property {JSONLDOptions} [jsonLDOptions] - Controls handling of JSON-LD parse errors.
  */
 export interface OpenGraphScraperOptions {
     customMetaTags?: CustomMetaTags[];
@@ -24,16 +31,20 @@ export interface OpenGraphScraperOptions {
     jsonLDOptions?: JSONLDOptions;
 }
 /**
- * Options for isURL method in Validator.js
+ * URL validation settings used internally when checking fallback image URLs.
  *
- * @typeParam allow_protocol_relative_urls - if set as true protocol relative URLs will be allowed
- * @typeParam protocols - valid protocols can be modified with this option
- * @typeParam require_host - if set as false isURL will not check if host is present in the URL
- * @typeParam require_port - if set as true isURL will check if port is present in the URL
- * @typeParam require_protocol - if set as true isURL will return false if protocol is not present in the URL
- * @typeParam require_valid_protocol - isURL will check if the URL's protocol is present in the protocols option
- * @typeParam validate_length - if set as false isURL will skip string length validation (IE maximum is 2083)
- *
+ * @property allow_fragments - Whether URL fragments are allowed.
+ * @property allow_protocol_relative_urls - Whether protocol-relative URLs are allowed.
+ * @property allow_query_components - Whether query strings are allowed.
+ * @property allow_trailing_dot - Whether a trailing dot in the host is allowed.
+ * @property allow_underscores - Whether underscores in the host are allowed.
+ * @property protocols - Protocols accepted when `require_valid_protocol` is enabled.
+ * @property require_host - Whether a host is required.
+ * @property require_port - Whether a port is required.
+ * @property require_protocol - Whether a protocol is required.
+ * @property require_tld - Whether a top-level domain is required.
+ * @property require_valid_protocol - Whether the protocol must be listed in `protocols`.
+ * @property validate_length - Whether to enforce the validator's maximum URL length.
  */
 export interface ValidatorSettings {
     allow_fragments: boolean;
@@ -50,18 +61,21 @@ export interface ValidatorSettings {
     validate_length: boolean;
 }
 /**
- * Options for the JSON-LD parser
+ * Controls how malformed JSON-LD script contents are handled.
+ *
+ * @property throwOnJSONParseError - Reject parsing when a JSON-LD script cannot be parsed.
+ * @property logOnJSONParseError - Log JSON-LD parse errors to the console.
  */
 export interface JSONLDOptions {
     throwOnJSONParseError?: boolean;
     logOnJSONParseError?: boolean;
 }
 /**
- * The type for user defined custom meta tags you want to scrape.
+ * Describes a custom meta tag to include in the result's `customMetaTags` object.
  *
- * @typeParam {boolean} multiple - is there more than one of these tags on a page (normally this is false)
- * @typeParam {string} property - meta tag name/property attribute
- * @typeParam {string} fieldName - name of the result variable
+ * @property fieldName - Key to use for this value in `customMetaTags`.
+ * @property multiple - Whether to collect multiple matching tags as an array.
+ * @property property - Value to match against a meta tag's `name` or `property` attribute.
  */
 export interface CustomMetaTags {
     fieldName: string;

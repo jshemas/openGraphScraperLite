@@ -23,20 +23,18 @@ export const defaultUrlValidatorSettings = {
  * Checks if URL is valid
  *
  * @param {string} url - url to be checked
- * @param {string} urlValidatorSettings - settings used by validator
- * @return {boolean} boolean value if the url is valid
- *
+ * @param {ValidatorSettings} urlValidatorSettings - settings used by the URL validator
+ * @returns {boolean} Whether the URL is valid
  */
 export function isUrlValid(url: string, urlValidatorSettings: ValidatorSettings): boolean {
   return typeof url === 'string' && url.length > 0 && isUrl(url, urlValidatorSettings);
 }
 
 /**
- * Finds the image type from a given url
+ * Extracts the lowercase text after the final dot, stopping before a query or fragment.
  *
- * @param {string} url - url to be checked
- * @return {string} image type from url
- *
+ * @param {string} url - URL to inspect
+ * @returns {string} Extracted suffix, or an empty string when the input is empty
  */
 export function findImageTypeFromUrl(url: string): string {
   let type: string = url.split('.').pop() ?? '';
@@ -45,11 +43,10 @@ export function findImageTypeFromUrl(url: string): string {
 }
 
 /**
- * Checks if image type is valid
+ * Checks whether a file extension is one of the supported image types.
  *
- * @param {string} type - type to be checked
- * @return {boolean} boolean value if type is value
- *
+ * @param {string} type - File extension to check, without a leading dot
+ * @returns {boolean} Whether the extension is supported
  */
 export function isImageTypeValid(type: string): boolean {
   const validImageTypes: string[] = ['apng', 'bmp', 'gif', 'ico', 'cur', 'jpg', 'jpeg', 'jfif', 'pjpeg', 'pjp', 'png', 'svg', 'tif', 'tiff', 'webp'];
@@ -57,11 +54,12 @@ export function isImageTypeValid(type: string): boolean {
 }
 
 /**
- * Find and delete nested undefineds
+ * Recursively removes properties whose values are `undefined`.
  *
- * @param {object} object - object to be cleaned
- * @return {object} object without nested undefineds
+ * Mutates and returns the input object. `null` values are preserved.
  *
+ * @param {T} object - Object to clean
+ * @returns {T} The same object with nested `undefined` properties removed
  */
 export function removeNestedUndefinedValues<T extends object>(object: T): T {
   Object.entries(object).forEach(([key, value]) => {
@@ -72,11 +70,10 @@ export function removeNestedUndefinedValues<T extends object>(object: T): T {
 }
 
 /**
- * Split the options object into ogs and got option objects
+ * Normalizes scraper options by supplying the default for `onlyGetOpenGraphInfo`.
  *
- * @param {object} options - options that need to be split
- * @return {object} object with nested options for ogs and got
- *
+ * @param {OpenGraphScraperOptions} ogsOptions - Options supplied by the caller
+ * @returns {{ options: OpenGraphScraperOptions }} Normalized scraper options
  */
 export function optionSetup(ogsOptions: OpenGraphScraperOptions): { options: OpenGraphScraperOptions } {
   const options: OpenGraphScraperOptions = {
@@ -88,11 +85,10 @@ export function optionSetup(ogsOptions: OpenGraphScraperOptions): { options: Ope
 }
 
 /**
- * Checks if image type is valid
+ * Checks that custom meta tag definitions have the required property types.
  *
- * @param {string} type - type to be checked
- * @return {boolean} boolean value if type is value
- *
+ * @param {unknown} customMetaTags - Value to validate as an array of custom tag definitions
+ * @returns {boolean} Whether the value has the expected shape
  */
 export function isCustomMetaTagsValid(customMetaTags: unknown): boolean {
   if (!Array.isArray(customMetaTags)) return false;
@@ -111,6 +107,9 @@ export function isCustomMetaTagsValid(customMetaTags: unknown): boolean {
   return result;
 }
 
+/**
+ * Maximum accepted HTML input size, in JavaScript string characters.
+ */
 export const MAX_HTML_LENGTH = 10 * 1024 * 1024;
 
 /**

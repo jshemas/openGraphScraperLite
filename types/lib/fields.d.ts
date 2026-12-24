@@ -5,10 +5,9 @@ type Fields = {
     fieldName: keyof OgObjectInternal;
 }[];
 /**
- * array of meta tags ogs is looking for
+ * Meta tag names recognized by the extractor and their corresponding result fields.
  *
- * @return {array} array of meta tags
- *
+ * @returns {Fields} Supported meta tag definitions
  */
 declare const fields: Fields;
 export default fields;
