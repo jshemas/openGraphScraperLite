@@ -1,7 +1,6 @@
 # openGraphScraperLite
 
-[![Node.js CI](https://github.com/jshemas/openGraphScraperLite/workflows/Node.js%20CI/badge.svg?branch=master)](https://github.com/jshemas/openGraphScraperLite/actions?query=branch%3Amaster)
-[![Known Vulnerabilities](https://snyk.io/test/github/jshemas/openGraphScraperLite/badge.svg)](https://snyk.io/test/github/jshemas/openGraphScraperLite)
+[![Node.js CI](https://github.com/jshemas/openGraphScraperLite/actions/workflows/node.js.yml/badge.svg?branch=master)](https://github.com/jshemas/openGraphScraperLite/actions/workflows/node.js.yml)
 
 A JavaScript/TypeScript library for extracting Open Graph, Twitter Card, JSON-LD, and other metadata from HTML.
 

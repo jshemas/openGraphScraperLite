@@ -10,12 +10,11 @@ import type { OgObjectInternal, OpenGraphScraperOptions } from './types';
 type OgImageStructuredField = 'ogImageAlt' | 'ogImageHeight' | 'ogImageType' | 'ogImageWidth';
 
 /**
- * extract all of the meta tags needed for ogs
+ * Extract supported metadata from HTML and apply configured fallbacks.
  *
- * @param {string} body - the body of the fetch request
- * @param {object} options - options for ogs
- * @return {object} object with ogs results
- *
+ * @param {string} body - HTML string to parse
+ * @param {OpenGraphScraperOptions} options - Scraper options
+ * @returns {OgObjectInternal} Extracted metadata
  */
 export default function extractMetaTags(body: string, options: OpenGraphScraperOptions) {
   let ogObject: OgObjectInternal = { success: true };

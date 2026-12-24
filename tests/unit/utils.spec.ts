@@ -1,4 +1,5 @@
-import { expect } from 'chai';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 
 import {
   defaultUrlValidatorSettings as defaultSettings,
@@ -14,89 +15,89 @@ import {
 describe('utils', function () {
   describe('isUrlValid', function () {
     it('returns true for a valid URL', function () {
-      expect(isUrlValid('https://example.com', defaultSettings)).to.eql(true);
+      assert.deepStrictEqual(isUrlValid('https://example.com', defaultSettings), true);
     });
 
     it('returns false for an empty or invalid URL', function () {
-      expect(isUrlValid('', defaultSettings)).to.eql(false);
-      expect(isUrlValid('not a URL', defaultSettings)).to.eql(false);
+      assert.deepStrictEqual(isUrlValid('', defaultSettings), false);
+      assert.deepStrictEqual(isUrlValid('not a URL', defaultSettings), false);
     });
 
     it('returns false when the value is not a string', function () {
       // @ts-ignore
-      expect(isUrlValid(null, defaultSettings)).to.eql(false);
+      assert.deepStrictEqual(isUrlValid(null, defaultSettings), false);
     });
   });
 
   describe('findImageTypeFromUrl', function () {
     it('foobar.com/image.png?test=true', function () {
       const type = findImageTypeFromUrl('foobar.com/image.png?test=true');
-      expect(type).to.eql('png');
+      assert.deepStrictEqual(type, 'png');
     });
 
     it('foobar.com/image.png', function () {
       const type = findImageTypeFromUrl('foobar.com/image.png');
-      expect(type).to.eql('png');
+      assert.deepStrictEqual(type, 'png');
     });
 
     it('image.png', function () {
       const type = findImageTypeFromUrl('image.png');
-      expect(type).to.eql('png');
+      assert.deepStrictEqual(type, 'png');
     });
 
     it('image', function () {
       const type = findImageTypeFromUrl('image');
-      expect(type).to.eql('image');
+      assert.deepStrictEqual(type, 'image');
     });
 
     it('empty string', function () {
       const type = findImageTypeFromUrl('');
-      expect(type).to.eql('');
+      assert.deepStrictEqual(type, '');
     });
 
     it('normalizes case and ignores URL fragments', function () {
-      expect(findImageTypeFromUrl('https://example.com/image.PNG#preview')).to.eql('png');
+      assert.deepStrictEqual(findImageTypeFromUrl('https://example.com/image.PNG#preview'), 'png');
     });
   });
 
   describe('isImageTypeValid', function () {
     it('when type is png', function () {
       const valid = isImageTypeValid('png');
-      expect(valid).to.eql(true);
+      assert.deepStrictEqual(valid, true);
     });
 
     it('when type is foo', function () {
       const valid = isImageTypeValid('foo');
-      expect(valid).to.eql(false);
+      assert.deepStrictEqual(valid, false);
     });
   });
 
   describe('removeNestedUndefinedValues', function () {
     it('when there is no undef values', function () {
       const object = removeNestedUndefinedValues({ one: 1 });
-      expect(object).to.eql({ one: 1 });
+      assert.deepStrictEqual(object, { one: 1 });
     });
 
     it('when there is undef values', function () {
       const object = removeNestedUndefinedValues({ one: 1, two: undefined });
-      expect(object).to.eql({ one: 1 });
+      assert.deepStrictEqual(object, { one: 1 });
     });
 
     it('when there is a nested undef value', function () {
       const object = removeNestedUndefinedValues({ one: 1, two: { three: undefined } });
-      expect(object).to.eql({ one: 1, two: {} });
+      assert.deepStrictEqual(object, { one: 1, two: {} });
     });
   });
 
   describe('optionSetup', function () {
     it('when passing nothing into optionSetup', function () {
       const { options } = optionSetup({});
-      expect(options).to.eql({ onlyGetOpenGraphInfo: false });
+      assert.deepStrictEqual(options, { onlyGetOpenGraphInfo: false });
     });
 
     it('when passing onlyGetOpenGraphInfo into optionSetup', function () {
       const { options } = optionSetup({ onlyGetOpenGraphInfo: true });
-      expect(options).to.eql({ onlyGetOpenGraphInfo: true });
+      assert.deepStrictEqual(options, { onlyGetOpenGraphInfo: true });
     });
   });
 
@@ -104,7 +105,7 @@ describe('utils', function () {
     it('when passing a non-array into isCustomMetaTagsValid', function () {
       // @ts-ignore
       const response = isCustomMetaTagsValid({});
-      expect(response).to.eql(false);
+      assert.deepStrictEqual(response, false);
     });
 
     it('when passing a valid custom tag into isCustomMetaTagsValid', function () {
@@ -113,18 +114,18 @@ describe('utils', function () {
         property: 'foo',
         fieldName: 'fooTag',
       }]);
-      expect(response).to.eql(true);
+      assert.deepStrictEqual(response, true);
     });
 
     it('when passing an empty array into isCustomMetaTagsValid', function () {
       const response = isCustomMetaTagsValid([]);
-      expect(response).to.eql(true);
+      assert.deepStrictEqual(response, true);
     });
 
     it('rejects null custom tags without throwing', function () {
       // @ts-ignore
       const response = isCustomMetaTagsValid([null]);
-      expect(response).to.eql(false);
+      assert.deepStrictEqual(response, false);
     });
 
     it('when passing a custom tag missing property into isCustomMetaTagsValid', function () {
@@ -133,7 +134,7 @@ describe('utils', function () {
         multiple: false,
         fieldName: 'fooTag',
       }]);
-      expect(response).to.eql(false);
+      assert.deepStrictEqual(response, false);
     });
 
     it('when passing a custom tag invalid property into isCustomMetaTagsValid', function () {
@@ -143,7 +144,7 @@ describe('utils', function () {
         // @ts-ignore
         fieldName: true,
       }]);
-      expect(response).to.eql(false);
+      assert.deepStrictEqual(response, false);
     });
 
     it('when passing a custom tag missing multiple into isCustomMetaTagsValid', function () {
@@ -152,7 +153,7 @@ describe('utils', function () {
         property: 'foo',
         fieldName: 'fooTag',
       }]);
-      expect(response).to.eql(false);
+      assert.deepStrictEqual(response, false);
     });
 
     it('when passing a custom tag with invalid multiple and property types into isCustomMetaTagsValid', function () {
@@ -163,7 +164,7 @@ describe('utils', function () {
         property: true,
         fieldName: 'fooTag',
       }]);
-      expect(response).to.eql(false);
+      assert.deepStrictEqual(response, false);
     });
 
     it('when passing a valid and invalid custom tag into isCustomMetaTagsValid', function () {
@@ -176,28 +177,28 @@ describe('utils', function () {
         property: 'foo',
         fieldName: 'fooTag',
       }]);
-      expect(response).to.eql(false);
+      assert.deepStrictEqual(response, false);
     });
 
     it('when passing a invalid array into isCustomMetaTagsValid', function () {
       // @ts-ignore
       const response = isCustomMetaTagsValid(['foo', 'bar']);
-      expect(response).to.eql(false);
+      assert.deepStrictEqual(response, false);
     });
   });
 
   describe('unescapeScriptText', function () {
     it('is needed because `JSON.parse()` is not able to parse string with \\xHH', function () {
-      expect(JSON.parse('"\\u2611"')).to.eql('☑');
-      expect(() => {
+      assert.deepStrictEqual(JSON.parse('"\\u2611"'), '☑');
+      assert.throws(() => {
         JSON.parse('"\\x26"');
-      }).to.throw(SyntaxError);
+      }, SyntaxError);
     });
 
     it('should unescape script text', function () {
-      expect(unescapeScriptText('"\\x27"')).to.eql('"\'"');
-      expect(unescapeScriptText('"\\x26"')).to.eql('"&"');
-      expect(unescapeScriptText('"\\x22"')).to.eql('"\\""');
+      assert.deepStrictEqual(unescapeScriptText('"\\x27"'), '"\'"');
+      assert.deepStrictEqual(unescapeScriptText('"\\x26"'), '"&"');
+      assert.deepStrictEqual(unescapeScriptText('"\\x22"'), '"\\""');
     });
   });
 });
